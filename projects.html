@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Mustafa Albayrak</title>
+<meta name="description" content="Mustafa Albayrak, software engineer in Istanbul. Backend development with Java, Spring Boot and .NET, and machine learning with PyTorch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav aria-label="Pages">
+  <div class="wrap">
+    <a class="me" href="index.html">Mustafa Albayrak</a>
+    <div class="links">
+      <a href="experience.html">Experience</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1 class="ptitle">Projects</h1>
+      <p>What I build outside work: a Formula 1 app, a mobile game, an LLM gateway and a deep learning system. Two are still private while in development.</p>
+    </div>
+    <div class="grid">
+      <article class="card big" id="racing">
+        <div>
+          <div class="top"><h3>Racing Central</h3><span class="yr">Jul 2026 – now</span></div>
+          <p class="what">A mobile-first app for Formula 1 fans, also on the web.</p>
+          <ul class="pts" style="margin-top:12px">
+            <li>Flutter client for Android, iOS and web, backed by a Spring Boot REST API.</li>
+            <li>The backend ingests calendars, results and standings back to 1950 from Jolpica F1 into Postgres, refreshing the current season every 30 minutes.</li>
+            <li>Matches sessions to OpenF1 for live timing, car positions and race replay.</li>
+            <li>Dockerised, with resumable season backfills and admin endpoints.</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="stat"><div><b>1950–now</b>seasons of data</div><div><b>3</b>platforms, one codebase</div></div>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li></ul>
+          <div class="foot"><span class="lock"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>Private repository, in development</span></div>
+        </div>
+      </article>
+
+      <article class="card" id="juggle">
+        <div class="top"><h3>Street Juggle</h3><span class="yr">Nov 2026 – now</span></div>
+        <p class="what">A portrait-mode street freestyle football game with async 1v1 battles.</p>
+        <ul class="pts">
+          <li>Tap, swipe, hold and draw to juggle and chain tricks for style points.</li>
+          <li>One deterministic simulation package runs in the client and in Nakama's server runtime, so battles can be re-simulated server side.</li>
+          <li>npm workspaces monorepo with architecture decision records and CI.</li>
+        </ul>
+        <ul class="tags"><li>TypeScript</li><li>Phaser</li><li>Capacitor</li><li>Nakama</li></ul>
+        <div class="foot"><span class="lock"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>Private repository, in development</span></div>
+      </article>
+
+      <article class="card" id="gateway">
+        <div class="top"><h3>claude-code-local-llm</h3><span class="yr">Aug – Sep 2026</span></div>
+        <p class="what">Run any local GGUF model behind Claude Code.</p>
+        <ul class="pts">
+          <li>An Anthropic-compatible gateway in front of llama.cpp that hot-swaps models on demand.</li>
+          <li>Fixes the client behaviours that break local models: clamps <code>max_tokens</code> to the space left in the window, relabels mid-conversation system messages, and caps reasoning budgets.</li>
+          <li>Streams keepalives during a model swap: first byte in 0.07 s on a cold load.</li>
+        </ul>
+        <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>llama.cpp</li><li>Docker</li></ul>
+        <div class="foot"><a href="https://github.com/mustafa8410/claude-code-local-llm" rel="noopener">View on GitHub</a></div>
+      </article>
+
+      <article class="card" id="music">
+        <div class="top"><h3>Music Genre Classification</h3><span class="yr">2025</span></div>
+        <p class="what">A full-stack deep learning project that predicts a song's genre from a recording.</p>
+        <ul class="pts">
+          <li>Compared three fine-tuned and two custom CNNs on the GTZAN dataset, using mel spectrograms, spectrograms and chromagrams with 5-fold cross-validation.</li>
+          <li>The best model, EfficientNet-B0, is served by a FastAPI microservice.</li>
+          <li>Spring Boot and Thymeleaf web app: record audio in the browser, see predictions, keep a history.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+        <div class="foot"><a href="https://github.com/mustafa8410/MusicGenreClassification" rel="noopener">View on GitHub</a></div>
+      </article>
+
+      <article class="card" id="devforum">
+        <div class="top"><h3>Developer Forum</h3><span class="yr">2024 – 2025</span></div>
+        <p class="what">The backend of a forum for developers.</p>
+        <ul class="pts">
+          <li>REST API for users, posts, comments and reactions.</li>
+          <li>JWT authentication with Spring Security and role management.</li>
+        </ul>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MySQL</li></ul>
+        <div class="foot"><a href="https://github.com/mustafa8410/DevForum-SpringBoot" rel="noopener">View on GitHub</a></div>
+      </article>
+
+      <article class="card big" id="coursework">
+        <div>
+          <div class="top"><h3>YTU-CE coursework</h3><span class="yr">2022 – 2025</span></div>
+          <p class="what">Homework, labs and projects from my Computer Engineering degree, from structured programming to data mining.</p>
+          <ul class="tags"><li>C</li><li>C++</li><li>Java</li><li>Python</li><li>Jupyter</li><li>Verilog</li><li>Assembly</li><li>MATLAB</li></ul>
+        </div>
+        <div class="foot" style="align-self:end"><span class="what">Algorithms, data structures, computer organisation, microprocessors, AI and data mining.</span><a href="https://github.com/mustafa8410/YTU-CE" rel="noopener">View on GitHub</a></div>
+      </article>
+    </div>
+    <div class="next"><a class="btn" href="skills.html">Next: Skills</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Mustafa Albayrak, Istanbul</span>
+    <nav aria-label="Elsewhere"><a href="mailto:mustafa841034@gmail.com">mustafa841034@gmail.com</a><a href="https://github.com/mustafa8410" rel="noopener">GitHub</a><a href="https://linkedin.com/in/mustafa8410" rel="noopener">LinkedIn</a></nav>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

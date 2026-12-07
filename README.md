@@ -4,10 +4,22 @@ Personal portfolio site of Mustafa Albayrak: a single static page (`index.html`)
 
 ## Editing
 
-- **Text** (experience, projects, skills, education) is plain HTML in `index.html`, one `<article>` per job or project.
-- **The timeline chart** at the top is drawn from the `items` array in the `<script>` at the bottom of `index.html`.
+The site is plain HTML and CSS with no build step. Each section is its own page:
+
+| Page | File |
+|---|---|
+| Home (intro and timeline) | `index.html` |
+| Experience | `experience.html` |
+| Projects | `projects.html` |
+| Skills | `skills.html` |
+| Education | `education.html` |
+| Contact | `contact.html` |
+
+- Shared styles are in `styles.css`. The navigation bar and footer are repeated in each page, so a change to them goes in all six files.
+- Each job or project is one `<article>` in its page.
+- The timeline chart on the home page is drawn from the `items` array in `timeline.js`.
   Months are 0-based (`[2025,6]` is July 2025); `e:null` means the item is ongoing and runs to today.
-  `h` is the section the bar links to.
+  `h` is the page (and section) the bar links to.
 
 ## Preview locally
 

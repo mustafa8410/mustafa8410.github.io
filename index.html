@@ -8,134 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE  personal site for an engineer: confident, tidy, few words
-   IDEA   a deployment timeline: study, jobs and projects plotted on one true time axis, like a release chart
-   PICTURE the Gantt-style timeline 2022 to today, each bar a role or a repo, clickable to its section
-   COLOUR ice ground, deep ink, one hot pink for work; ink-teal for projects; night = ink ground
-   TYPE   Space Grotesk 500/700 for display, Inter for text
-   LAYOUT name and intro across the top, timeline full width beneath; then experience, projects, skills, education, contact */
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0b2d3b);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#3b5866,#9fbecb);--line:light-dark(#b9d9e4,#1d4757);--pink:#ff2e7e;--pinkink:light-dark(#c8105a,#ff6fa3);--teal:light-dark(#0f6f86,#53c4dd);--onteal:light-dark(#fff,#06222e);--study:light-dark(#06222e,#cfe9f2)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;text-wrap:balance}
-h3{font-size:22px;font-weight:700}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-nav .me{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
-nav .links a{text-decoration:none;color:var(--soft);font-weight:500;padding:6px 0}
-nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
-.hero{padding-bottom:24px}
-.hero h1{font-size:clamp(48px,8.5vw,104px);font-weight:700;max-width:12ch}
-.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:20px}
-.lead{font-size:clamp(18px,2vw,21px);max-width:38ch}
-.lead strong{font-weight:600}
-.contact{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn.hot{background:var(--pink);border-color:var(--pink);color:#fff}
-.btn.hot:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.btn svg{width:18px;height:18px;flex:none}
-.chart{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px clamp(12px,2.4vw,28px) 14px;margin-top:clamp(28px,4vw,44px)}
-.chart-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
-.chart-head h2{font-size:22px}
-.key{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px}
-.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.fig{position:relative;margin-top:10px}
-.fig svg{display:block;width:100%}
-.fig a{cursor:pointer}
-.fig a:hover rect.bar,.fig a:focus-visible rect.bar{filter:brightness(1.12)}
-.fig text{font:500 13px Inter,sans-serif}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;align-items:end;margin-bottom:32px}
-.sec-head p{color:var(--soft);max-width:56ch}
-.jobs{display:grid;gap:0;border-top:2px solid var(--ink)}
-.job{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
-.when{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
-.when b{display:block;color:var(--ink);font:700 17px "Space Grotesk",sans-serif}
-.job h3 span{color:var(--pinkink)}
-.job p{margin-top:8px;max-width:68ch}
-.job .more{margin-top:10px;font-weight:600;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
-.tags li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--ink)}
-.dark{background:var(--ink);color:var(--bg)}
-.dark .sec-head p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{background:var(--bg);color:var(--ink);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
-.card.big{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px}
-.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
-.card .yr{color:var(--soft);font-size:14px;font-weight:500;white-space:nowrap}
-.card .what{color:var(--soft);font-weight:500}
-.card ul.pts{margin:0;padding-left:18px}
-.card ul.pts li{margin:4px 0}
-.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:6px}
-.card .foot a{font-weight:600}
-.lock{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:14px;font-weight:500}
-.lock svg{width:14px;height:14px}
-.stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:4px}
-.stat div{font-size:14px;color:var(--soft)}
-.stat b{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 "Space Grotesk",sans-serif;color:var(--pinkink);white-space:nowrap}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.skill{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
-.skill+.skill{padding-left:24px;border-left:1px solid var(--line)}
-.skill h3{font-size:18px;margin-bottom:12px}
-.skill ul{list-style:none;margin:0;padding:0}
-.skill li{padding:3px 0}
-.skill li small{color:var(--soft);font-size:14px}
-.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 48px;margin-top:48px}
-.school{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
-.school .gpa{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
-.school .gpa div{color:var(--soft);font-size:14px}
-.school .gpa b{display:block;color:var(--ink);font:700 34px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
-.courses{columns:2;column-gap:32px;padding:0;margin:14px 0 0;list-style:none}
-.courses li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
-.courses li span{color:var(--soft);font-size:14px;white-space:nowrap}
-.cert{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-footer{background:var(--pink);color:#fff}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:end}
-footer h2{font-size:clamp(36px,5.5vw,64px)}
-footer p{margin-top:12px;font-size:18px;max-width:40ch}
-footer .btn{border-color:#fff;color:#fff}
-footer .btn:hover{background:#fff;color:var(--pink)}
-footer .contact{justify-content:flex-start}
-.addr{margin-top:14px;font-size:15px;overflow-wrap:anywhere}
-.small{font-size:14px;margin-top:28px;opacity:.9}
-@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skill:nth-child(3){padding-left:0;border-left:0}.edu{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.intro,.sec-head,footer .wrap{grid-template-columns:minmax(0,1fr)}.contact{justify-content:flex-start}.grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto;grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav .links{display:none}.skills{grid-template-columns:minmax(0,1fr)}.skill,.skill+.skill{padding-left:0;border-left:0}.courses{columns:1}.card{padding:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig rect.bar{transition:none!important}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<nav aria-label="Sections">
+<nav aria-label="Pages">
   <div class="wrap">
-    <a class="me" href="#top">Mustafa Albayrak</a>
+    <a class="me" href="index.html">Mustafa Albayrak</a>
     <div class="links">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="contact.html">Contact</a>
     </div>
   </div>
 </nav>
 
+<main>
 <header class="band hero" id="top">
   <div class="wrap">
     <h1>Mustafa Albayrak</h1>
     <div class="intro">
       <p class="lead">Software engineer at <strong>Ziraat Teknoloji</strong> in Istanbul and Computer Engineering graduate of Yıldız Technical University. I specialise in <strong>backend development</strong> and <strong>machine learning</strong>: Java and Spring Boot, C# and .NET, Python and PyTorch.</p>
       <div class="contact">
-        <a class="btn hot" href="mailto:mustafa841034@gmail.com">Email me</a>
+        <a class="btn hot" href="contact.html">Contact me</a>
         <a class="btn" href="https://github.com/mustafa8410" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
         <a class="btn" href="https://linkedin.com/in/mustafa8410" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18C.53 16 0 15.48 0 14.85V1.15Zm4.94 12.24V6.17H2.54v7.22h2.4ZM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02Zm4.9 8.21V9.36c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4Z"/></svg>LinkedIn</a>
       </div>
@@ -148,260 +44,23 @@ footer .contact{justify-content:flex-start}
       </div>
       <div class="fig" id="tl"><svg id="tlsvg" role="img" aria-label="Timeline from October 2022 to today: Yıldız Technical University 2022 to 2026, internships at etcBASE and Arçelik in 2025, Ziraat Teknoloji from October 2025, and projects from 2024 onward."></svg></div>
     </section>
+    <div class="pages" aria-label="Browse">
+      <a href="experience.html"><b>Experience</b><span>Software engineer at Ziraat Teknoloji, after internships at Arçelik and etcBASE.</span></a>
+      <a href="projects.html"><b>Projects</b><span>A Formula 1 app, a mobile game, an LLM gateway and a deep learning system.</span></a>
+      <a href="skills.html"><b>Skills</b><span>Java and Spring Boot, C# and .NET, Python and PyTorch, SQL databases.</span></a>
+      <a href="education.html"><b>Education</b><span>B.Sc. in Computer Engineering, Yıldız Technical University, 2026.</span></a>
+    </div>
   </div>
 </header>
+</main>
 
-<section class="band" id="experience">
+<footer class="site-foot">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Experience</h2>
-      <p>Banking software at Ziraat Teknoloji since my final year, after two internships building internal tools and backend services.</p>
-    </div>
-    <div class="jobs">
-      <article class="job">
-        <div class="when"><b>Aug 2026 – present</b>Full time</div>
-        <div>
-          <h3>Software Engineer, <span>Ziraat Teknoloji</span></h3>
-          <p>Frontend and backend development with .NET in the Treasury and External Trading department.</p>
-          <ul class="tags"><li>C#</li><li>.NET</li><li>MsSQL</li><li>Frontend</li></ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when"><b>Oct 2025 – Aug 2026</b>Part time, while studying</div>
-        <div>
-          <h3>Part-time Software Engineer, <span>Ziraat Teknoloji</span></h3>
-          <p>Joined the Treasury and External Trading department during my final year at university, doing frontend and backend development alongside my studies.</p>
-          <ul class="tags"><li>C#</li><li>.NET</li><li>Frontend</li><li>Backend</li></ul>
-        </div>
-      </article>
-      <article class="job" id="arcelik">
-        <div class="when"><b>Jul – Aug 2025</b>Internship</div>
-        <div>
-          <h3>Software Engineer Intern, <span>Arçelik</span></h3>
-          <p>Built a Jira Admin Tool plugin for internal use, giving IT teams a web dashboard to monitor and manage the licences of inactive users.</p>
-          <ul class="tags"><li>Java</li><li>Atlassian SDK</li><li>Velocity</li><li>JavaScript</li></ul>
-          <p class="more"><a href="https://github.com/mustafa8410/jira-datacenter-app" rel="noopener">jira-datacenter-app on GitHub</a></p>
-        </div>
-      </article>
-      <article class="job" id="etcbase">
-        <div class="when"><b>Jan – Feb 2025</b>Internship</div>
-        <div>
-          <h3>Software Engineer Intern, <span>etcBASE</span></h3>
-          <p>Developed a library management system as microservices: a secured web API for books, users and loans, and a batch service with three scheduled jobs that email users about overdue loans, import records in bulk from CSV, and write a weekly CSV report.</p>
-          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>JPA / Hibernate</li><li>Gradle</li></ul>
-          <p class="more"><a href="https://github.com/mustafa8410/internship-library-microservices-project" rel="noopener">internship-library-microservices-project on GitHub</a></p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band dark" id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Projects</h2>
-      <p>What I build outside work: a Formula 1 app, a mobile game, an LLM gateway and a deep learning system. Two are still private while in development.</p>
-    </div>
-    <div class="grid">
-      <article class="card big" id="racing">
-        <div>
-          <div class="top"><h3>Racing Central</h3><span class="yr">Jul 2026 – now</span></div>
-          <p class="what">A mobile-first app for Formula 1 fans, also on the web.</p>
-          <ul class="pts" style="margin-top:12px">
-            <li>Flutter client for Android, iOS and web, backed by a Spring Boot REST API.</li>
-            <li>The backend ingests calendars, results and standings back to 1950 from Jolpica F1 into Postgres, refreshing the current season every 30 minutes.</li>
-            <li>Matches sessions to OpenF1 for live timing, car positions and race replay.</li>
-            <li>Dockerised, with resumable season backfills and admin endpoints.</li>
-          </ul>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div class="stat"><div><b>1950–now</b>seasons of data</div><div><b>3</b>platforms, one codebase</div></div>
-          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li></ul>
-          <div class="foot"><span class="lock"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>Private repository, in development</span></div>
-        </div>
-      </article>
-
-      <article class="card" id="juggle">
-        <div class="top"><h3>Street Juggle</h3><span class="yr">Nov 2026 – now</span></div>
-        <p class="what">A portrait-mode street freestyle football game with async 1v1 battles.</p>
-        <ul class="pts">
-          <li>Tap, swipe, hold and draw to juggle and chain tricks for style points.</li>
-          <li>One deterministic simulation package runs in the client and in Nakama's server runtime, so battles can be re-simulated server side.</li>
-          <li>npm workspaces monorepo with architecture decision records and CI.</li>
-        </ul>
-        <ul class="tags"><li>TypeScript</li><li>Phaser</li><li>Capacitor</li><li>Nakama</li></ul>
-        <div class="foot"><span class="lock"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>Private repository, in development</span></div>
-      </article>
-
-      <article class="card" id="gateway">
-        <div class="top"><h3>claude-code-local-llm</h3><span class="yr">Aug – Sep 2026</span></div>
-        <p class="what">Run any local GGUF model behind Claude Code.</p>
-        <ul class="pts">
-          <li>An Anthropic-compatible gateway in front of llama.cpp that hot-swaps models on demand.</li>
-          <li>Fixes the client behaviours that break local models: clamps <code>max_tokens</code> to the space left in the window, relabels mid-conversation system messages, and caps reasoning budgets.</li>
-          <li>Streams keepalives during a model swap: first byte in 0.07 s on a cold load.</li>
-        </ul>
-        <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>llama.cpp</li><li>Docker</li></ul>
-        <div class="foot"><a href="https://github.com/mustafa8410/claude-code-local-llm" rel="noopener">View on GitHub</a></div>
-      </article>
-
-      <article class="card" id="music">
-        <div class="top"><h3>Music Genre Classification</h3><span class="yr">2025</span></div>
-        <p class="what">A full-stack deep learning project that predicts a song's genre from a recording.</p>
-        <ul class="pts">
-          <li>Compared three fine-tuned and two custom CNNs on the GTZAN dataset, using mel spectrograms, spectrograms and chromagrams with 5-fold cross-validation.</li>
-          <li>The best model, EfficientNet-B0, is served by a FastAPI microservice.</li>
-          <li>Spring Boot and Thymeleaf web app: record audio in the browser, see predictions, keep a history.</li>
-        </ul>
-        <ul class="tags"><li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
-        <div class="foot"><a href="https://github.com/mustafa8410/MusicGenreClassification" rel="noopener">View on GitHub</a></div>
-      </article>
-
-      <article class="card" id="devforum">
-        <div class="top"><h3>Developer Forum</h3><span class="yr">2024 – 2025</span></div>
-        <p class="what">The backend of a forum for developers.</p>
-        <ul class="pts">
-          <li>REST API for users, posts, comments and reactions.</li>
-          <li>JWT authentication with Spring Security and role management.</li>
-        </ul>
-        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MySQL</li></ul>
-        <div class="foot"><a href="https://github.com/mustafa8410/DevForum-SpringBoot" rel="noopener">View on GitHub</a></div>
-      </article>
-
-      <article class="card big" id="coursework">
-        <div>
-          <div class="top"><h3>YTU-CE coursework</h3><span class="yr">2022 – 2025</span></div>
-          <p class="what">Homework, labs and projects from my Computer Engineering degree, from structured programming to data mining.</p>
-          <ul class="tags"><li>C</li><li>C++</li><li>Java</li><li>Python</li><li>Jupyter</li><li>Verilog</li><li>Assembly</li><li>MATLAB</li></ul>
-        </div>
-        <div class="foot" style="align-self:end"><span class="what">Algorithms, data structures, computer organisation, microprocessors, AI and data mining.</span><a href="https://github.com/mustafa8410/YTU-CE" rel="noopener">View on GitHub</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Skills</h2>
-      <p>Mostly backend services and the databases behind them, with machine learning in Python and enough frontend to ship a whole feature.</p>
-    </div>
-    <div class="skills">
-      <div class="skill"><h3>Languages and frameworks</h3><ul><li>Java <small>Spring Boot, JPA, Security</small></li><li>Python <small>PyTorch, FastAPI</small></li><li>C# <small>.NET</small></li><li>TypeScript, Dart <small>Flutter</small></li><li>C</li></ul></div>
-      <div class="skill"><h3>Databases</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>MsSQL</li></ul></div>
-      <div class="skill"><h3>Web</h3><ul><li>HTML</li><li>CSS and SCSS</li><li>Bootstrap</li><li>JavaScript</li></ul></div>
-      <div class="skill"><h3>Spoken languages</h3><ul><li>Turkish <small>native</small></li><li>English <small>advanced, TOEFL iBT 104</small></li><li>German <small>beginner</small></li></ul></div>
-    </div>
-
-    <div class="edu" id="education">
-      <div class="school">
-        <h2 style="font-size:32px">Education</h2>
-        <h3 style="margin-top:18px">Yıldız Technical University</h3>
-        <p style="color:var(--soft);margin-top:6px">B.Sc. in Computer Engineering, Oct 2022 – Jul 2026</p>
-        <div class="gpa"><div><b>3.24 / 4.0</b>GPA</div><div><b>2026</b>Graduated</div></div>
-        <div class="cert"><strong>Certification</strong><p style="margin-top:4px">Supervised Machine Learning: Regression and Classification</p></div>
-      </div>
-      <div>
-        <h3>Selected courses</h3>
-        <ul class="courses">
-          <li>Structured Programming <span>2nd year</span></li>
-          <li>Object Oriented Programming <span>2nd year</span></li>
-          <li>Data Structures and Algorithms <span>2nd year</span></li>
-          <li>Computer Organization <span>2nd year</span></li>
-          <li>Signals and Systems <span>2nd year</span></li>
-          <li>Differential Equations <span>2nd year</span></li>
-          <li>Algorithm Analysis <span>3rd year</span></li>
-          <li>Microprocessor Systems and Assembly <span>3rd year</span></li>
-          <li>Artificial Intelligence <span>3rd year</span></li>
-          <li>Introduction to Data Mining <span>3rd year</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="band" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Let's talk</h2>
-      <p>Open to conversations about backend engineering, machine learning and side projects.</p>
-    </div>
-    <div>
-      <div class="contact">
-        <a class="btn" href="mailto:mustafa841034@gmail.com">Email</a>
-        <a class="btn" href="https://github.com/mustafa8410" rel="noopener">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/mustafa8410" rel="noopener">LinkedIn</a>
-      </div>
-      <p class="addr">mustafa841034@gmail.com<br>Istanbul, Turkey</p>
-      <p class="small">© <span id="yr">2026</span> Mustafa Albayrak</p>
-    </div>
+    <span>© <span id="yr">2026</span> Mustafa Albayrak, Istanbul</span>
+    <nav aria-label="Elsewhere"><a href="mailto:mustafa841034@gmail.com">mustafa841034@gmail.com</a><a href="https://github.com/mustafa8410" rel="noopener">GitHub</a><a href="https://linkedin.com/in/mustafa8410" rel="noopener">LinkedIn</a></nav>
   </div>
 </footer>
-
-<script>
-{
-  // Timeline data. Months are 0-based; end:null means "ongoing".
-  const items = [
-    {g:'study', t:'Yıldız Technical University', s:[2022,9], e:[2026,6], h:'#education'},
-    {g:'work', t:'etcBASE intern', s:[2025,0], e:[2025,1], h:'#etcbase'},
-    {g:'work', t:'Arçelik intern', s:[2025,6], e:[2025,7], h:'#arcelik'},
-    {g:'work', t:'Ziraat Teknoloji, part time', s:[2025,9], e:[2026,7], h:'#experience'},
-    {g:'work', t:'Ziraat Teknoloji', s:[2026,7], e:null, h:'#experience'},
-    {g:'proj', t:'Developer Forum', s:[2024,6], e:[2025,7], h:'#devforum'},
-    {g:'proj', t:'Music Genre Classification', s:[2025,6], e:[2025,6], h:'#music'},
-    {g:'proj', t:'Racing Central', s:[2026,6], e:null, h:'#racing'},
-    {g:'proj', t:'claude-code-local-llm', s:[2026,7], e:[2026,8], h:'#gateway'},
-    {g:'proj', t:'Street Juggle', s:[2026,10], e:null, h:'#juggle'}
-  ];
-  const now = new Date();
-  document.getElementById('yr').textContent = now.getFullYear();
-  const mo = d => d[0]*12 + d[1];
-  const nowM = now.getFullYear()*12 + now.getMonth();
-  const startY = 2022, endM = Math.max(nowM + 2, (startY+4)*12 + 11);
-  const col = {study:'var(--study)', work:'var(--pink)', proj:'var(--teal)'};
-  const txt = {study:'var(--bg)', work:'#fff', proj:'var(--onteal)'};
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const svg = document.getElementById('tlsvg');
-  const box = document.getElementById('tl');
-  const draw = () => {
-    const W = box.clientWidth; if (!W) return;
-    const narrow = W < 520;
-    const top = 26, row = narrow ? 28 : 32, barH = narrow ? 20 : 22, padL = 2, padR = 2;
-    const H = top + items.length*row + 6;
-    const x0 = (startY*12 + 8);
-    const x = m => padL + (m - x0) / (endM - x0) * (W - padL - padR);
-    const cw = narrow ? 6.6 : 7.2;
-    let out = '';
-    for (let y = startY + 1; y*12 <= endM; y++) {
-      const gx = x(y*12);
-      out += `<line x1="${gx}" x2="${gx}" y1="18" y2="${H}" stroke="var(--line)" stroke-width="1"/>`;
-      if (gx + 40 < x(nowM + 0.5) - (narrow ? 34 : 44)) out += `<text x="${gx+4}" y="13" fill="var(--soft)">${narrow ? "'" + String(y).slice(2) : y}</text>`;
-    }
-    const nx = x(nowM + 0.5);
-    out += `<line x1="${nx}" x2="${nx}" y1="18" y2="${H}" stroke="var(--pink)" stroke-width="2" stroke-dasharray="3 3"/>`;
-    out += `<text x="${nx-4}" y="13" fill="var(--pinkink)" text-anchor="end">Today</text>`;
-    items.forEach((it, i) => {
-      const s = mo(it.s), e = it.e ? mo(it.e) + 1 : nowM + 1;
-      const bx = x(s), bw = Math.max(x(e) - bx, 8), by = top + i*row + (row - barH)/2;
-      const tw = it.t.length * cw;
-      let lx, anchor = 'start', fill = 'var(--ink)';
-      if (bw > tw + 20) { lx = bx + 10; fill = txt[it.g]; }
-      else if (bx + bw + 8 + tw < W) lx = bx + bw + 8;
-      else { lx = bx - 8; anchor = 'end'; }
-      const open = it.e ? '' : `, ongoing`;
-      out += `<a href="${esc(it.h)}" aria-label="${esc(it.t + open)}"><title>${esc(it.t + open)}</title>`;
-      out += `<rect class="bar" x="${bx}" y="${by}" width="${bw}" height="${barH}" rx="5" fill="${col[it.g]}"/>`;
-      if (!it.e) out += `<rect x="${bx+bw-6}" y="${by}" width="6" height="${barH}" rx="2" fill="${col[it.g]}" opacity=".5" transform="translate(6 0)"/>`;
-      out += `<text x="${lx}" y="${by + barH/2 + 4.5}" fill="${fill}" text-anchor="${anchor}">${esc(it.t)}</text></a>`;
-    });
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.setAttribute('height', H);
-    svg.innerHTML = out;
-  };
-  const tlObserver = new ResizeObserver(draw);
-  tlObserver.observe(box);
-  draw();
-}
-</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script src="timeline.js"></script>
 </body>
 </html>
